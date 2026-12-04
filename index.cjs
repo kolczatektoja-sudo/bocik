@@ -9583,7 +9583,7 @@ async function handleButtonInteraction(interaction) {
       case "panel":
         await interaction.reply({
           ...buildTicketPanelPayload(),
-          flags: [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral],
+          flags: [MessageFlags.Ephemeral],
         });
         break;
       case "regulamin":
@@ -17695,20 +17695,13 @@ const TICKET_PANEL_BANNER_IMAGE_PATH = path.join(
 );
 
 function buildTicketPanelPayload() {
-  const container = new ContainerBuilder().setAccentColor(COLOR_BLUE);
-  container.addTextDisplayComponents(
-    new TextDisplayBuilder().setContent(
-      "```\n" +
-      "🛒 New Shop × TICKET\n" +
-      "```"
-    )
-  );
-  container.addSeparatorComponents(new SeparatorBuilder().setDivider(true));
-  container.addTextDisplayComponents(
-    new TextDisplayBuilder().setContent(
+  const embed = new EmbedBuilder()
+    .setColor(COLOR_BLUE)
+    .setTitle("New Shop - Tickets <:NewShop:1502672633026707667>")
+    .setDescription(
       "> <a:arrowwhite:1491476759290449984> × Wybierz odpowiednią kategorię, aby utworzyć ticketa!"
     )
-  );
+    .setFooter(getBrandFooterBuilderObject());
 
   const files = [];
   if (fs.existsSync(TICKET_PANEL_BANNER_IMAGE_PATH)) {
@@ -17717,13 +17710,7 @@ function buildTicketPanelPayload() {
         name: TICKET_PANEL_BANNER_IMAGE_NAME,
       }),
     );
-    container.addMediaGalleryComponents(
-      new MediaGalleryBuilder().addItems(
-        new MediaGalleryItemBuilder().setURL(
-          `attachment://${TICKET_PANEL_BANNER_IMAGE_NAME}`,
-        ),
-      ),
-    );
+    embed.setImage(`attachment://${TICKET_PANEL_BANNER_IMAGE_NAME}`);
   }
 
   const selectMenu = new StringSelectMenuBuilder()
@@ -17731,14 +17718,10 @@ function buildTicketPanelPayload() {
     .setPlaceholder(DEFAULT_SELECT_EMPTY_PLACEHOLDER)
     .addOptions(PANEL_CATEGORY_OPTIONS);
 
-  container.addActionRowComponents(new ActionRowBuilder().addComponents(selectMenu));
-  // Przywrócono stopkę dla panelu ticketów zgodnie z prośbą
-  appendBrandFooterToContainer(container, null);
-
   return {
-    components: [container],
+    embeds: [embed],
+    components: [new ActionRowBuilder().addComponents(selectMenu)],
     ...(files.length ? { files } : {}),
-    flags: MessageFlags.IsComponentsV2
   };
 }
 
