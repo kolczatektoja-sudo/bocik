@@ -9583,7 +9583,7 @@ async function handleButtonInteraction(interaction) {
       case "panel":
         await interaction.reply({
           ...buildTicketPanelPayload(),
-          flags: [MessageFlags.Ephemeral],
+          flags: [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral],
         });
         break;
       case "regulamin":
@@ -17687,6 +17687,13 @@ async function handlePanelZaproszenCommand(interaction, targetChannel = null) {
   }
 }
 
+const TICKET_PANEL_BANNER_IMAGE_NAME = "ticket_panel_banner.jpg";
+const TICKET_PANEL_BANNER_IMAGE_PATH = path.join(
+  __dirname,
+  "attached_assets",
+  TICKET_PANEL_BANNER_IMAGE_NAME,
+);
+
 function buildTicketPanelPayload() {
   const container = new ContainerBuilder().setAccentColor(COLOR_BLUE);
   container.addTextDisplayComponents(
@@ -17703,6 +17710,22 @@ function buildTicketPanelPayload() {
     )
   );
 
+  const files = [];
+  if (fs.existsSync(TICKET_PANEL_BANNER_IMAGE_PATH)) {
+    files.push(
+      new AttachmentBuilder(TICKET_PANEL_BANNER_IMAGE_PATH, {
+        name: TICKET_PANEL_BANNER_IMAGE_NAME,
+      }),
+    );
+    container.addMediaGalleryComponents(
+      new MediaGalleryBuilder().addItems(
+        new MediaGalleryItemBuilder().setURL(
+          `attachment://${TICKET_PANEL_BANNER_IMAGE_NAME}`,
+        ),
+      ),
+    );
+  }
+
   const selectMenu = new StringSelectMenuBuilder()
     .setCustomId("ticket_category")
     .setPlaceholder(DEFAULT_SELECT_EMPTY_PLACEHOLDER)
@@ -17714,6 +17737,7 @@ function buildTicketPanelPayload() {
 
   return {
     components: [container],
+    ...(files.length ? { files } : {}),
     flags: MessageFlags.IsComponentsV2
   };
 }
