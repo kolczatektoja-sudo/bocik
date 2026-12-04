@@ -21800,12 +21800,12 @@ async function ticketUnclaimCommon(interaction, channelId, expectedClaimer = nul
 }
 
 const SELLER_LIMIT_PACKAGES = Object.freeze([
-  { value: "limit_20", label: "Limit 20", price: 60 },
-  { value: "limit_50", label: "Limit 50", price: 150 },
-  { value: "limit_100", label: "Limit 100", price: 250 },
-  { value: "limit_200", label: "Limit 200", price: 400 },
-  { value: "limit_400", label: "Limit 400", price: 600 },
-  { value: "no_limit", label: "NO LIMIT", price: 800 },
+  { value: "limit_20", label: "Limit 20", price: 40 },
+  { value: "limit_50", label: "Limit 50", price: 100 },
+  { value: "limit_100", label: "Limit 100", price: 200 },
+  { value: "limit_200", label: "Limit 200", price: 300 },
+  { value: "limit_400", label: "Limit 400", price: 400 },
+  { value: "no_limit", label: "NO LIMIT", price: 500 },
 ]);
 
 async function showSellerLimitModal(interaction) {
