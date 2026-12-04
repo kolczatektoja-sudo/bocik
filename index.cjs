@@ -17726,17 +17726,16 @@ function buildTicketPanelPayload() {
     );
   }
 
+  // Przywrócono stopkę dla panelu ticketów zgodnie z prośbą
+  appendBrandFooterToContainer(container, null);
+
   const selectMenu = new StringSelectMenuBuilder()
     .setCustomId("ticket_category")
     .setPlaceholder(DEFAULT_SELECT_EMPTY_PLACEHOLDER)
     .addOptions(PANEL_CATEGORY_OPTIONS);
 
-  container.addActionRowComponents(new ActionRowBuilder().addComponents(selectMenu));
-  // Przywrócono stopkę dla panelu ticketów zgodnie z prośbą
-  appendBrandFooterToContainer(container, null);
-
   return {
-    components: [container],
+    components: [container, new ActionRowBuilder().addComponents(selectMenu)],
     ...(files.length ? { files } : {}),
     flags: MessageFlags.IsComponentsV2
   };
