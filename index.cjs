@@ -13645,7 +13645,7 @@ async function handleTicketCommand(interaction) {
     .setColor(COLOR_BLUE)
     .setDescription(
       "```\n" +
-      "🛒 New Shop × TICKET\n" +
+      "🛒 New Shop × TICKETY\n" +
       "```\n" +
       `📦 × Wybierz odpowiednią kategorię, aby utworzyć ticketa!`,
     );
@@ -17699,7 +17699,7 @@ function buildTicketPanelPayload() {
   container.addTextDisplayComponents(
     new TextDisplayBuilder().setContent(
       "```\n" +
-      "🛒 New Shop × TICKET\n" +
+      "🛒 New Shop × TICKETY\n" +
       "```"
     )
   );
