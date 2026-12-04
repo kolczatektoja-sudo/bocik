@@ -17687,7 +17687,7 @@ async function handlePanelZaproszenCommand(interaction, targetChannel = null) {
   }
 }
 
-const TICKET_PANEL_BANNER_IMAGE_NAME = "ticket_panel_banner.jpg";
+const TICKET_PANEL_BANNER_IMAGE_NAME = "ticket_panel_banner.png";
 const TICKET_PANEL_BANNER_IMAGE_PATH = path.join(
   __dirname,
   "attached_assets",
