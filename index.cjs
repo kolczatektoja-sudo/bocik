@@ -18036,6 +18036,13 @@ async function handlePanelKlientaCommand(interaction) {
   }
 }
 
+const PANEL_KLIENTA_BANNER_IMAGE_NAME = "panel_klienta_banner.png";
+const PANEL_KLIENTA_BANNER_IMAGE_PATH = path.join(
+  __dirname,
+  "attached_assets",
+  PANEL_KLIENTA_BANNER_IMAGE_NAME,
+);
+
 function buildPanelKlientaPayload(guildId) {
   const spentEmoji = findGuildEmojiByName(guildId, "kasa_3");
   const codesEmoji = findGuildEmojiByName(guildId, "shop");
@@ -18050,9 +18057,27 @@ function buildPanelKlientaPayload(guildId) {
   container.addSeparatorComponents(new SeparatorBuilder().setDivider(true));
   container.addTextDisplayComponents(
     new TextDisplayBuilder().setContent(
-      "> <a:arrowwhite:1491476759290449984> × Wybierz jedną z opcji poniżej."
+      "> <a:arrowwhite:1491476759290449984> × Wybierz __jedną__ **z opcji poniżej**."
     )
   );
+
+  const files = [];
+  if (fs.existsSync(PANEL_KLIENTA_BANNER_IMAGE_PATH)) {
+    files.push(
+      new AttachmentBuilder(PANEL_KLIENTA_BANNER_IMAGE_PATH, {
+        name: PANEL_KLIENTA_BANNER_IMAGE_NAME,
+      }),
+    );
+    container.addMediaGalleryComponents(
+      new MediaGalleryBuilder().addItems(
+        new MediaGalleryItemBuilder().setURL(
+          `attachment://${PANEL_KLIENTA_BANNER_IMAGE_NAME}`,
+        ),
+      ),
+    );
+  }
+
+  appendBrandFooterToContainer(container, null);
 
   const clientSelect = new StringSelectMenuBuilder()
     .setCustomId("panel_klienta_select")
@@ -18078,14 +18103,9 @@ function buildPanelKlientaPayload(guildId) {
       }
     );
 
-  container.addActionRowComponents(
-    new ActionRowBuilder().addComponents(clientSelect)
-  );
-
-  appendBrandFooterToContainer(container, null);
-
   return {
-    components: [container],
+    components: [container, new ActionRowBuilder().addComponents(clientSelect)],
+    ...(files.length ? { files } : {}),
     flags: MessageFlags.IsComponentsV2
   };
 }
