@@ -18057,7 +18057,7 @@ function buildPanelKlientaPayload(guildId) {
   container.addSeparatorComponents(new SeparatorBuilder().setDivider(true));
   container.addTextDisplayComponents(
     new TextDisplayBuilder().setContent(
-      "> <a:arrowwhite:1491476759290449984> × Wybierz __jedną__ **z opcji poniżej**."
+      "> <a:arrowwhite:1491476759290449984> × Wybierz __jedną__ z **opcji poniżej**."
     )
   );
 
